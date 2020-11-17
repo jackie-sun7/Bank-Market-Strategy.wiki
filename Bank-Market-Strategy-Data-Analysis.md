@@ -8,7 +8,7 @@ Before answer these questions, we need to take a look at our dataset to know wha
     df = pd.read_csv('bank-additional-full.csv', sep=';')
     df.shape #(41188, 21)
 
-From above, we know the shape of the dataset and detailed description are in 
+From above, we know the shape of the dataset, and detailed descriptions are in [Data Info Page](https://github.com/jackie-sun7/Bank-Market-Strategy/wiki/Data-Info). This information can be set into 4 categories: personal, last contact, and economic attributes. Personal information helps us answer to question 2 to 
 
 
 
