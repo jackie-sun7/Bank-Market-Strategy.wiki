@@ -1,4 +1,7 @@
-This dataset and data descriptions are from [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Bank+Marketing#)
+Phone calls are one of the most comment bank marketing strategy. The marketing department makes hundreds of calls every single day, but every call has its cost. Therefore, call the right people at right time will increase the response rate and help the bank decrease the marking expense. To find the 'right people' and 'right time', we explore the dataset from [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Bank+Marketing#) to answer three questions below.
+  1.  **When people answer the marketing call, is the longer the call, the higer posibility he or she will subscribs a term deposit?**
+  2.  **What kind of people are more inclended to become our customer.**
+  3.  **At which time slot, will marketing call have higher success rate?**
 
 |  Data   | Definition  |Detail|
 |  ----  | ----------  |---- |
