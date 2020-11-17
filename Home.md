@@ -1,5 +1,5 @@
 |  Data   | Definition  |Detail|
-|  ----  | ----  |---- |
+|  ----  | ----------  |---- |
 | AGE  | (numeric) ||
 | JOB  | (categorical) | 'admin.', 'blue-collar', 'entrepreneur', 'housemaid', 'management', 'retired', 'self-employed', 'services', 'student', 'technician', 'unemployed', 'unknown'|
 | MARITAL  | marital status (categorical) |'divorced', 'married', 'single','unknown'|
