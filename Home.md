@@ -1,9 +1,9 @@
 |  Data   | Definition  |Detail|
 |  ----  | ----------  |---- |
 | AGE  | (numeric) ||
-| JOB  | (categorical) | 'admin.', 'blue-collar', 'entrepreneur', 'housemaid', 'management', 'retired', 'self-employed', 'services', 'student', 'technician', 'unemployed', 'unknown'|
+| JOB  | (categorical) | 'admin.', 'blue-collar', 'entrepreneur',<br> 'housemaid', 'management', 'retired',<br> 'self-employed', 'services', 'student',<br> 'technician', 'unemployed', 'unknown'|
 | MARITAL  | marital status (categorical) |'divorced', 'married', 'single','unknown'|
-| EDUCATION  |(categorical)|'basic.4y','basic.6y','basic.9y','high.school','illiterate','professional.course','university.degree','unknown'|
+| EDUCATION  |(categorical)|'basic.4y','basic.6y','basic.9y',<br>'high.school','illiterate','professional.course',<br>'university.degree','unknown'|
 | DEFAULT  | has credit in default? (categorical) |'no','yes','unknown'|
 | HOUSING  | has housing loan? (categorical) |'no','yes','unknown'|
 | LOAN  | has personal loan? (categorical) |'no','yes','unknown'|
