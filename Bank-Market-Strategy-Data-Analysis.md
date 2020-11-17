@@ -3,10 +3,12 @@ Phone calls are one of the most comment bank marketing strategy. The marketing d
   2.  **What kind of people are more intended to become our customer.**
   3.  **At which time slot, will marketing calls have a higher success rate?**
 
-Before answer these questions, we need to take a look of our dataset to know what information we obtain.
+Before answer these questions, we need to take a look at our dataset to know what information we obtain.
 
     df = pd.read_csv('bank-additional-full.csv', sep=';')
-    df.head()
+    df.shape #(41188, 21)
+
+From above, we know the shape of the dataset and detailed description are in 
 
 
 
