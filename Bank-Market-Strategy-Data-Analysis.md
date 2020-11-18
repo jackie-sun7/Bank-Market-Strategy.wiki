@@ -43,3 +43,10 @@ Next, use OneHotEncoder to create sparse date set.
     enc = OneHotEncoder(handle_unknown='ignore')
     X_train_personal_encode = enc.fit_transform(X_train_personal)
 
+![AGE](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/age.png)
+![JOB](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/job.png)
+![EDU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/education.png)
+![MAR](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/marital.png)
+![DEF](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/default.png)
+![HOU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/housing.png)
+![LOAN](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/loan.png)
