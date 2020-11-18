@@ -24,5 +24,16 @@ From above, we know the shape of the dataset, and detailed descriptions are in [
 
 Our target value is categorical, so we use np.where to transfer it to bool value 0,1. Then to avoid information leakage, we need to do train-test-split and only process Exploratory data analysis on the train set, so we can find we do not have missing value in the dataset.
 
+## Personal Information
 
+Attributes for personal info includes ['age', 'job', 'marital', 'education', 'default', 'housing', 'loan']. Since only 'age' is numeric value, we can allocate it to bins by quntails.
 
+    pd.qcut(X_train['age'], q=5)
+
+`Return: Name: age, Length: 27595, dtype: category
+Categories (5, interval[float64]): [(16.999, 31.0] < (31.0, 35.0] < (35.0, 41.0] < (41.0, 49.0] < (49.0, 98.0]]`
+
+Although qcut set into equally weighted bins, but the dividing point is not meaningful, so we manually adjust the bins to (0,30), (30,35), (35, 40), (40, 50), (50,100) as below.
+
+    X_train_personal = X_train[['job', 'marital', 'education', 'default', 'housing', 'loan']].copy()
+    X_train_personal['age'] = pd.cut(X_train['age'],bins=(0, 30, 35, 40, 45, 50, 100))
