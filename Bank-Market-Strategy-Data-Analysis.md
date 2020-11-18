@@ -37,3 +37,8 @@ Although qcut set into equally weighted bins, but the dividing point is not mean
 
     X_train_personal = X_train[['job', 'marital', 'education', 'default', 'housing', 'loan']].copy()
     X_train_personal['age'] = pd.cut(X_train['age'],bins=(0, 30, 35, 40, 45, 50, 100))
+
+Next, use OneHotEncoder to create sparse date set.
+
+    enc = OneHotEncoder(handle_unknown='ignore')
+    X_train_personal_encode = enc.fit_transform(X_train_personal)
