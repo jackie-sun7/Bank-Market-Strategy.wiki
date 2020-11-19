@@ -38,7 +38,7 @@ Although qcut set into equally weighted bins, but the dividing point is not mean
     X_train_personal = X_train[['job', 'marital', 'education', 'default', 'housing', 'loan']].copy()
     X_train_personal['age'] = pd.cut(X_train['age'],bins=(0, 30, 35, 40, 45, 50, 100))
 
-Next, use OneHotEncoder to create sparse date set.
+Next, use OneHotEncoder to create a sparse date set.
 
     enc = OneHotEncoder(handle_unknown='ignore')
     X_train_personal_encode = enc.fit_transform(X_train_personal)
@@ -46,15 +46,16 @@ Next, use OneHotEncoder to create sparse date set.
 # Step 2: Exploratory Data Analysis
 The following chart helps us understand the response rate in demographic buckets. The Orange scatter line shows the response rate in each bucket and the grey bar shows the population in the bucket. The reason for drawing a histogram is to avoid biased response rate in a small sample size.
 
+<br><br>**Age: Higher response rate in young and elder group.**<br>
 ![AGE](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/age.png)
-Young and elder people 
+<br><br>**Job: Higher response rate in retire and student group.**<br>
 ![JOB](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/job.png)
-Retried and students bucket has the highest response rate.
+<br><br>**Education: Higher response rate in university degree group.** (Illiterate group has a sample size, so we will ignore it.) <br>
 ![EDU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/education.png)
-Illiterate has too small sample size, so we will ignore it and university degree will give mroe feedback.
+<br><br>**Marriage: Higher response rate in single group.**<br>
 ![MAR](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/marital.png)
-Single has the highest response rate.
+<br><br>**Loan: Higher response rate in people with loan histiory.**<br>
 ![HOU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/housing.png)
 ![LOAN](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/loan.png)
-With loan history are cling to responses
+
 
