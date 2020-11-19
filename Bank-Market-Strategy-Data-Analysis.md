@@ -24,7 +24,7 @@ From above, we know the shape of the dataset, and detailed descriptions are in [
 
 Our target value is categorical, so we use np.where to transfer it to bool value 0,1. Then to avoid information leakage, we need to do train-test-split and only process Exploratory data analysis on the train set, so we can find we do not have missing value in the dataset.
 
-## Personal Information
+## Data Engineering(take personal information as an example)
 
 Attributes for personal info includes ['age', 'job', 'marital', 'education', 'default', 'housing', 'loan']. Since only 'age' is numeric value, we can allocate it to bins by quntails.
 
@@ -43,10 +43,18 @@ Next, use OneHotEncoder to create sparse date set.
     enc = OneHotEncoder(handle_unknown='ignore')
     X_train_personal_encode = enc.fit_transform(X_train_personal)
 
+# Step 2: Exploratory Data Analysis
+The following chart helps us understand the response rate in demographic buckets. The Orange scatter line shows the response rate in each bucket and the grey bar shows the population in the bucket. The reason for drawing a histogram is to avoid biased response rate in a small sample size.
+
 ![AGE](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/age.png)
+Young and elder people 
 ![JOB](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/job.png)
+Retried and students bucket has the highest response rate.
 ![EDU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/education.png)
+Illiterate has too small sample size, so we will ignore it and university degree will give mroe feedback.
 ![MAR](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/marital.png)
-![DEF](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/default.png)
+Single has the highest response rate.
 ![HOU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/housing.png)
 ![LOAN](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/loan.png)
+With loan history are cling to responses
+
