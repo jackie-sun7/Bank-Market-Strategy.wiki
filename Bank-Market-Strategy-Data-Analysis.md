@@ -24,8 +24,8 @@ From above, we know the shape of the dataset, and detailed descriptions are in [
 
 Our target value is categorical, so we use np.where to transfer it to bool value 0,1. Then to avoid information leakage, we need to do train-test-split and only process Exploratory data analysis on the train set, so we can find we do not have missing value in the dataset.
 
-## Data Engineering(take personal information as an example)
-
+## Data Engineering
+### Personal Info
 Attributes for personal info includes ['age', 'job', 'marital', 'education', 'default', 'housing', 'loan']. Since only 'age' is numeric value, we can allocate it to bins by quntails.
 
     pd.qcut(X_train['age'], q=5)
@@ -38,10 +38,26 @@ Although qcut set into equally weighted bins, but the dividing point is not mean
     X_train_personal = X_train[['job', 'marital', 'education', 'default', 'housing', 'loan']].copy()
     X_train_personal['age'] = pd.cut(X_train['age'],bins=(0, 30, 35, 40, 45, 50, 100))
 
-Next, use OneHotEncoder to create a sparse date set.
+### Contact Info
+we pick 3 meaningful variables to analyze the relationship between contact length/time and success rate. Since there are few sample in large number group in 'previous' and 'campaign', so we merge them as '1+' and '5+'.
 
-    enc = OneHotEncoder(handle_unknown='ignore')
-    X_train_personal_encode = enc.fit_transform(X_train_personal)
+    X_train_contact=pd.DataFrame()
+    X_train_contact['duration'] = pd.cut(X_train['duration']/60,bins=(-1, 1.5, 2.5, 3.5, 6, 100))
+    X_train_contact['previous'] = np.where(X_train['previous']>0, 1, 0)
+    X_train_contact['campaign'] = np.where(X_train['campaign']>5, 5, 0)
+
+### Time and economic Info
+
+For 'month' and 'day_of_week', we transfer the character to the integer, which is easier to sort. For other numerical economic variables, we cut them into bins by quintiles.  
+
+    X_train_time=pd.DataFrame()
+    X_train_time['month'] = X_train['month'].apply(lambda x: month_dict.get(x)).astype('int')
+    X_train_time['day_of_week'] = X_train['day_of_week'].apply(lambda x: week_dict.get(x)).astype('int')
+    X_train_time['emp.var.rate'] = pd.qcut(X_train['emp.var.rate'], q=6, duplicates='drop')
+    X_train_time['cons.price.idx'] = pd.qcut(X_train['cons.price.idx'], q=6)
+    X_train_time['cons.conf.idx'] = pd.qcut(X_train['cons.conf.idx']*-1, q=6)
+    X_train_time['euribor3m'] = pd.qcut(X_train['euribor3m'], q=6, duplicates='drop')
+    X_train_time['nr.employed'] = pd.qcut(X_train['nr.employed'], q=6, duplicates='drop')
 
 # Step 2: Exploratory Data Analysis
 The following chart helps us understand the response rate in demographic buckets. The Orange scatter line shows the response rate in each bucket and the grey bar shows the population in the bucket. The reason for drawing a histogram is to avoid biased response rate in a small sample size.
@@ -58,4 +74,4 @@ The following chart helps us understand the response rate in demographic buckets
 ![HOU](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/housing.png)
 ![LOAN](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/loan.png)
 
-
+  According to the charts above,  we can find the clue of what kind of people are more intended to become our customer after a phone campaign: <br>**Student and retire people**<br>
