@@ -1,4 +1,6 @@
-Phone calls are one of the most comment bank marketing strategy. The marketing department makes hundreds of calls every single day, but every call has its cost. Therefore, call the right people at right time will increase the response rate and help the bank decrease the marking expense. To find the 'right people' and 'right time', we explore the dataset from [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Bank+Marketing#) to answer three questions below.
+![JOB](https://github.com/jackie-sun7/Bank-Market-Strategy/blob/master/output/internet%20image.png)
+<br>(image from the website: https://www.neuraldesigner.com/learning/examples/bank-marketing-campaign)
+<br><br>Phone calls are one of the most comment bank marketing strategy. The marketing department makes hundreds of calls every single day, but every call has its cost. Therefore, call the right people at right time will increase the response rate and help the bank decrease the marking expense. To find the 'right people' and 'right time', we explore the dataset from [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Bank+Marketing#) to answer three questions below.
   1.  **What kind of people are more intended to become our customer?**
   2.  **Does it worth spending a long time talking with the same people?**
   3.  **At which time slot, will marketing calls have a higher success rate?**
