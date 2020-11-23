@@ -73,3 +73,5 @@ We can find in the EDA result
  - Long contact duration and low frequency is a strategy to gain customers. 
  - Extreme economic condition is a great marketing opportunity. 
 <br><br>Most importantly, have a rest on Monday and Friday. :)
+
+<br>github page: https://github.com/jackie-sun7/Bank-Market-Strategy
